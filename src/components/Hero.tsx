@@ -10,7 +10,7 @@ const badges = [
 
 export default function Hero() {
     return (
-        <section id="home" className="relative sm:min-h-screen pt-24 pb-12 sm:pt-0 sm:pb-0 flex items-center bg-primary overflow-hidden">
+        <section id="home" className="relative min-h-screen pt-32 pb-16 flex items-center bg-primary overflow-hidden">
             {/* Background Overlay */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-primary/95 z-10" />
@@ -21,7 +21,7 @@ export default function Hero() {
                 />
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full mt-16 sm:mt-0">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 
                     {/* Text Content */}
@@ -29,7 +29,7 @@ export default function Hero() {
                         initial={{ opacity: 0, y: 50 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="text-white space-y-8"
+                        className="text-white space-y-8 mt-8 lg:mt-0"
                     >
                         <div className="inline-block">
                             <span className="text-accent font-semibold tracking-wider uppercase text-sm border-b-2 border-accent pb-1">
@@ -37,11 +37,10 @@ export default function Hero() {
                             </span>
                         </div>
 
-                        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-extrabold leading-[1.1]">
+                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold leading-[1.1]">
                             Build Discipline.<br />
-                            Gain Confidence.<br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
-                                Master Self-Defense.
+                                Gain Confidence.
                             </span>
                         </h1>
 
