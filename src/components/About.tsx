@@ -5,8 +5,8 @@ import CountUp from 'react-countup';
 const stats = [
     { label: 'Students Trained', value: 1500, suffix: '+' },
     { label: 'Years Experience', value: 25, suffix: '+' },
-    { label: 'Black Belts Awarded', value: 300, suffix: '+' },
-    { label: 'Championships', value: 50, suffix: '+' },
+    { label: 'Black Belts Awarded', value: 30, suffix: '+' },
+    { label: 'Championships', value: 20, suffix: '+' },
 ];
 
 export default function About() {
@@ -34,7 +34,7 @@ export default function About() {
                             className="w-full rounded-sm shadow-xl relative z-10"
                         />
                         <div className="absolute -bottom-8 -right-8 bg-white p-6 shadow-2xl z-20 border-l-4 border-accent hidden sm:block">
-                            <p className="font-heading font-bold text-2xl text-primary mb-1">Since 1998</p>
+                            <p className="font-heading font-bold text-2xl text-primary mb-1">Since 2001</p>
                             <p className="text-sm text-gray-500 font-medium">Building Champions</p>
                         </div>
                     </motion.div>

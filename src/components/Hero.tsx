@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Award, Shield, Target, Trophy } from 'lucide-react';
+import { Award, Shield, Target, Trophy, Calendar } from 'lucide-react';
 
 const badges = [
     { icon: Shield, text: 'Self Defense' },
@@ -37,12 +37,18 @@ export default function Hero() {
                             </span>
                         </div>
 
-                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold leading-[1.1]">
-                            Build Discipline.<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
-                                Gain Confidence.
+                        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-extrabold leading-[1.1]">
+                            Shotokan Karate<br />
+                            <span className="text-[0.85em] text-gray-300">Martial Arts Academy</span><br />
+                            <span className="text-accent">
+                                SKIF INDIA
                             </span>
                         </h1>
+
+                        <div className="inline-flex items-center space-x-2 bg-gray-900 border border-accent rounded-full px-4 py-1.5 text-white shadow-lg">
+                            <Calendar size={16} className="text-accent" />
+                            <span className="text-sm font-semibold tracking-wide">Established Since 2001</span>
+                        </div>
 
                         <p className="text-xl text-gray-300 max-w-lg leading-relaxed">
                             Professional Shotokan Karate Training for Children, Teens, and Adults.

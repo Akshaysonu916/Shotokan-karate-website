@@ -4,10 +4,9 @@ import { Menu, X } from 'lucide-react';
 const NAV_LINKS = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Programs', href: '#programs' },
-    { name: 'Benefits', href: '#benefits' },
+    { name: 'Class Schedule', href: '#schedule' },
+    { name: 'Training Plans', href: '#plans' },
     { name: 'Gallery', href: '#gallery' },
-    { name: 'Schedule', href: '#schedule' },
     { name: 'Contact', href: '#contact' },
 ];
 
@@ -32,9 +31,18 @@ export default function Navbar() {
                 <div className="flex justify-between items-center">
 
                     <div className="flex-shrink-0 flex items-center">
-                        <a href="#home" className="text-2xl font-heading font-extrabold text-white">
-                            SHOTOKAN
-                            <span className="text-accent block text-xs tracking-widest uppercase">Academy</span>
+                        <a href="#home" className="flex items-center space-x-3 group text-white">
+                            <img
+                                src="/logo.png"
+                                alt="Academy Logo"
+                                loading="lazy"
+                                className="h-[56px] lg:h-[72px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <div className="flex flex-col justify-center leading-none">
+                                <span className="font-heading font-bold text-xl lg:text-2xl leading-none mb-1">SHOTOKAN KARATE</span>
+                                <span className="font-medium text-sm lg:text-base leading-none text-gray-200 mb-1">MARTIAL ARTS ACADEMY</span>
+                                <span className="text-accent text-[10px] lg:text-xs font-bold tracking-widest uppercase leading-none">SKIF INDIA</span>
+                            </div>
                         </a>
                     </div>
 

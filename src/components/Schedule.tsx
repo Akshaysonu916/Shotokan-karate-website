@@ -1,112 +1,79 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { CalendarDays, Clock } from 'lucide-react';
 
-const scheduleData = {
-    Kids: [
-        { day: 'Monday', time: '4:00 PM - 5:00 PM', class: 'Beginners (White/Yellow)' },
-        { day: 'Wednesday', time: '4:00 PM - 5:00 PM', class: 'Beginners (White/Yellow)' },
-        { day: 'Tuesday', time: '5:00 PM - 6:00 PM', class: 'Advanced (Orange+)' },
-        { day: 'Thursday', time: '5:00 PM - 6:00 PM', class: 'Advanced (Orange+)' },
-        { day: 'Saturday', time: '9:00 AM - 10:00 AM', class: 'All Levels' },
-    ],
-    Teens: [
-        { day: 'Monday', time: '6:00 PM - 7:30 PM', class: 'All Levels' },
-        { day: 'Wednesday', time: '6:00 PM - 7:30 PM', class: 'All Levels' },
-        { day: 'Friday', time: '5:00 PM - 6:30 PM', class: 'Sparring / Kumite' },
-        { day: 'Saturday', time: '10:30 AM - 12:00 PM', class: 'Kata Focus' },
-    ],
-    Adults: [
-        { day: 'Tuesday', time: '7:00 PM - 8:30 PM', class: 'All Levels' },
-        { day: 'Thursday', time: '7:00 PM - 8:30 PM', class: 'All Levels' },
-        { day: 'Friday', time: '6:30 PM - 8:00 PM', class: 'Advanced Training' },
-        { day: 'Saturday', time: '12:30 PM - 2:00 PM', class: 'Open Mat / Self Defense' },
-    ]
-};
-
-type TabStr = keyof typeof scheduleData;
+const schedulePlans = [
+    {
+        program: 'Beginners',
+        days: 'Monday • Wednesday • Friday',
+        time: '5:30 PM – 6:30 PM'
+    },
+    {
+        program: 'Intermediate',
+        days: 'Tuesday • Thursday',
+        time: '6:00 PM – 7:30 PM'
+    },
+    {
+        program: 'Advanced',
+        days: 'Saturday',
+        time: '7:00 AM – 9:00 AM'
+    }
+];
 
 export default function Schedule() {
-    const [activeTab, setActiveTab] = useState<TabStr>('Kids');
-    const tabs: TabStr[] = ['Kids', 'Teens', 'Adults'];
+    const [ref, inView] = useInView({
+        triggerOnce: true,
+        threshold: 0.1,
+    });
 
     return (
         <section id="schedule" className="py-24 bg-bg-primary">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                <div className="text-center mb-12">
-                    <h2 className="text-accent font-semibold tracking-widest uppercase text-sm mb-3">Plan Your Week</h2>
+                <div className="text-center mb-16">
+                    <h2 className="text-accent font-semibold tracking-widest uppercase text-sm mb-3">Class Schedule</h2>
                     <h3 className="text-4xl sm:text-5xl font-heading font-bold text-primary mb-6">
-                        Class Schedule
+                        Choose the training session that best fits your schedule.
                     </h3>
-                    <p className="text-gray-600">
-                        Find the perfect time to train. Our schedule is designed to accommodate students of all ages and levels.
-                    </p>
                 </div>
 
-                {/* Custom Tabs */}
-                <div className="flex justify-center mb-8">
-                    <div className="bg-gray-100 p-1 rounded-sm inline-flex">
-                        {tabs.map((tab) => (
-                            <button
-                                key={tab}
-                                onClick={() => setActiveTab(tab)}
-                                className={`px-8 py-3 rounded-sm font-semibold text-sm transition-all duration-300 uppercase tracking-wide ${activeTab === tab
-                                        ? 'bg-primary text-white shadow-md'
-                                        : 'text-gray-600 hover:text-primary hover:bg-gray-200'
-                                    }`}
-                            >
-                                {tab}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+                <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {schedulePlans.map((plan, idx) => (
+                        <motion.div
+                            key={idx}
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
+                            transition={{ duration: 0.5, delay: idx * 0.15 }}
+                            className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden transform hover:-translate-y-1"
+                        >
+                            <div className="bg-primary px-6 py-4 border-b-4 border-accent">
+                                <h4 className="text-white text-xl font-heading font-bold uppercase tracking-wider text-center">
+                                    {plan.program}
+                                </h4>
+                            </div>
+                            <div className="p-8 flex flex-col items-center text-center space-y-6">
 
-                {/* Schedule Table */}
-                <div className="bg-white rounded-md shadow-xl border border-gray-100 overflow-hidden">
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="bg-primary text-white">
-                                    <th className="py-4 px-6 font-heading font-bold uppercase text-sm w-1/3">Day</th>
-                                    <th className="py-4 px-6 font-heading font-bold uppercase text-sm w-1/3">Time</th>
-                                    <th className="py-4 px-6 font-heading font-bold uppercase text-sm w-1/3">Class</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-gray-100 relative">
-                                <AnimatePresence mode="wait">
-                                    <motion.tr
-                                        key={activeTab + "-group"}
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.3 }}
-                                        className="contents"
-                                    >
-                                        {scheduleData[activeTab].map((session, idx) => (
-                                            <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                                                <td className="py-4 px-6 text-gray-800 font-semibold border-b border-gray-100">
-                                                    <div className="flex items-center">
-                                                        <Calendar size={16} className="text-accent mr-3" />
-                                                        {session.day}
-                                                    </div>
-                                                </td>
-                                                <td className="py-4 px-6 text-gray-600 border-b border-gray-100">
-                                                    <div className="flex items-center">
-                                                        <Clock size={16} className="text-gray-400 mr-3" />
-                                                        {session.time}
-                                                    </div>
-                                                </td>
-                                                <td className="py-4 px-6 text-primary font-medium border-b border-gray-100">
-                                                    {session.class}
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </motion.tr>
-                                </AnimatePresence>
-                            </tbody>
-                        </table>
-                    </div>
+                                <div>
+                                    <div className="flex items-center justify-center text-gray-400 mb-2">
+                                        <CalendarDays size={20} className="mr-2" />
+                                        <span className="text-xs font-semibold uppercase tracking-widest">Days</span>
+                                    </div>
+                                    <p className="text-primary font-medium">{plan.days}</p>
+                                </div>
+
+                                <div className="w-16 h-px bg-gray-200"></div>
+
+                                <div>
+                                    <div className="flex items-center justify-center text-gray-400 mb-2">
+                                        <Clock size={20} className="mr-2" />
+                                        <span className="text-xs font-semibold uppercase tracking-widest">Time</span>
+                                    </div>
+                                    <p className="text-accent font-bold text-lg">{plan.time}</p>
+                                </div>
+
+                            </div>
+                        </motion.div>
+                    ))}
                 </div>
 
             </div>

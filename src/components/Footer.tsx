@@ -25,10 +25,17 @@ export default function Footer() {
                     <div>
                         <h3 className="text-lg font-heading font-bold mb-6">Quick Links</h3>
                         <ul className="space-y-3">
-                            {['Home', 'About', 'Programs', 'Gallery', 'Schedule', 'Contact'].map((link) => (
-                                <li key={link}>
-                                    <a href={`#${link.toLowerCase()}`} className="text-gray-400 hover:text-white transition-colors text-sm">
-                                        {link}
+                            {[
+                                { name: 'Home', href: '#home' },
+                                { name: 'About', href: '#about' },
+                                { name: 'Class Schedule', href: '#schedule' },
+                                { name: 'Training Plans', href: '#plans' },
+                                { name: 'Gallery', href: '#gallery' },
+                                { name: 'Contact', href: '#contact' }
+                            ].map((link) => (
+                                <li key={link.name}>
+                                    <a href={link.href} className="text-gray-400 hover:text-white transition-colors text-sm">
+                                        {link.name}
                                     </a>
                                 </li>
                             ))}
@@ -36,11 +43,11 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="text-lg font-heading font-bold mb-6">Programs</h3>
+                        <h3 className="text-lg font-heading font-bold mb-6">Training Plans</h3>
                         <ul className="space-y-3">
-                            {['Kids Karate', 'Teen Karate', 'Adult Karate', 'Self Defense', 'Competition Training'].map((prog) => (
+                            {['1 Month Membership', '3 Months (Popular)', '1 Year Elite'].map((prog) => (
                                 <li key={prog}>
-                                    <a href="#programs" className="text-gray-400 hover:text-white transition-colors text-sm">
+                                    <a href="#plans" className="text-gray-400 hover:text-white transition-colors text-sm">
                                         {prog}
                                     </a>
                                 </li>
